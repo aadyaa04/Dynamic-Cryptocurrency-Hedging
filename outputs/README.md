@@ -15,11 +15,11 @@ Notebook 02 writes the following files to the local `crypto_hedging_outputs/` fo
 - [transaction_cost_sensitivity.csv](transaction_cost_sensitivity.csv): illustrative 1, 5 and 10 bps costs applied to absolute futures hedge-notional turnover.
 - [paired_block_bootstrap_vs_1to1.csv](paired_block_bootstrap_vs_1to1.csv): paired moving-block bootstrap intervals for differences in squared hedged returns versus the 1:1 hedge.
 
-The committed tables contain the rounded values reported from the executed Colab run. Rerunning the notebooks may produce slightly different values if the exchange revises historical data or the sample endpoint changes.
+The committed CSVs contain the exported results from the corrected Notebook 02 run (763 out-of-sample observations per asset). Rerunning the notebooks may produce different values if the exchange revises historical data or the sample endpoint changes. The BTC and ETH cumulative hedged-return figures are committed in [`figures/`](figures/).
 
 ## Reproducibility status
 
-The committed numerical CSVs were generated before the DCC likelihood-timing correction now present in Notebook 02. Rerun Sections 1–7 and replace the main comparison, hedge-ratio and robustness CSVs before citing the updated DCC or robustness results. On rerun, the notebook also saves BTC and ETH cumulative hedged-return charts to `crypto_hedging_outputs/figures/` in the Colab runtime; commit those PNG files to this repository to publish them.
+Notebook 02 was rerun after the DCC likelihood-timing correction. The seven CSV outputs and both cumulative hedged-return PNG figures from that corrected run have been uploaded and committed here. The figures are generated in the Colab runtime under `crypto_hedging_outputs/figures/` and are versioned in this repository under `outputs/figures/`.
 
 ## Interpretation and limitations
 
