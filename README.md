@@ -54,6 +54,8 @@ Run Notebook 01 first. If using separate Colab sessions, download the generated 
 
 ## Out-of-sample results
 
+> **Reproducibility note:** The DCC likelihood timing in Notebook 02 has since been corrected so each observation is scored using the prior conditional correlation state before that observation updates the recursion. The committed numerical CSVs below are from the earlier executed version. Rerun Notebook 02 Sections 1–7 and replace the output CSVs before treating the DCC or robustness numbers as results from the corrected implementation. The BTC/ETH cumulative hedged-return charts are now saved by the notebook to `crypto_hedging_outputs/figures/` when rerun.
+
 The reported run contains 763 test observations for each asset. The 1:1 hedge is a very strong benchmark:
 
 | Asset | Strategy | Hedge effectiveness | Hedged volatility |
@@ -87,7 +89,7 @@ The `outputs/` directory contains the reported full-sample comparison, subperiod
 
 This is a historical backtest, not an executable trading strategy. It excludes actual trading fees, bid-ask spreads, slippage, margin requirements, liquidation risk and (critically for perpetuals) funding payments. The turnover-cost exercise is illustrative and does not model actual order execution, market impact or spot-side costs. Daily bars do not model intraday hedge execution.
 
-The GARCH-DCC implementation is a two-stage estimate and should be subjected to convergence, initialization and parameter-sensitivity checks before being treated as a fully validated implementation. Random Forest predicts a rolling statistical hedge target; it does not establish a causal or structural relationship. Bootstrap results are conditional on this holdout and chosen block-bootstrap design; they do not prove generalisable superiority.
+The GARCH-DCC implementation is a two-stage estimate. Its likelihood timing has been corrected, but optimizer convergence, initialization and parameter sensitivity still require inspection after rerunning the notebook; it should not yet be treated as a fully validated implementation. Random Forest predicts a rolling statistical hedge target; it does not establish a causal or structural relationship. Bootstrap results are conditional on this holdout and chosen block-bootstrap design; they do not prove generalisable superiority.
 
 **Interpretation caution:** near-perfect hedge effectiveness in this dataset should not be interpreted as net perpetual-futures profitability. Funding payments are not included.
 
