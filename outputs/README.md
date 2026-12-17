@@ -17,6 +17,10 @@ Notebook 02 writes the following files to the local `crypto_hedging_outputs/` fo
 
 The committed tables contain the rounded values reported from the executed Colab run. Rerunning the notebooks may produce slightly different values if the exchange revises historical data or the sample endpoint changes.
 
+## Reproducibility status
+
+The committed numerical CSVs were generated before the DCC likelihood-timing correction now present in Notebook 02. Rerun Sections 1–7 and replace the main comparison, hedge-ratio and robustness CSVs before citing the updated DCC or robustness results. On rerun, the notebook also saves BTC and ETH cumulative hedged-return charts to `crypto_hedging_outputs/figures/` in the Colab runtime; commit those PNG files to this repository to publish them.
+
 ## Interpretation and limitations
 
 The 1:1 hedge is a strong benchmark because spot and perpetual-futures returns are exceptionally highly correlated in this sample. Rolling OLS and Random Forest are close to the benchmark; the reported bootstrap intervals do not establish a clear difference for either. Static OLS and GARCH-DCC have higher squared-return differences than 1:1 with intervals above zero in the reported bootstrap.
