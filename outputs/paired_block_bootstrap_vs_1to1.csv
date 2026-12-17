@@ -1,0 +1,9 @@
+Asset,Strategy vs 1:1,N,Mean squared-return difference,Block bootstrap 95% CI lower,Block bootstrap 95% CI upper,Interpretation
+BTCUSDT,Rolling OLS,763,0.0000000005,-0.0000000008,0.0000000017,No clear difference in this sample
+BTCUSDT,Random Forest,763,0.0000000010,0.0000000000,0.0000000021,No clear difference in this sample
+BTCUSDT,GARCH-DCC,763,0.0000000072,0.0000000034,0.0000000117,Higher squared returns than 1:1
+BTCUSDT,Static OLS,763,0.0000000104,0.0000000069,0.0000000147,Higher squared returns than 1:1
+ETHUSDT,Rolling OLS,763,0.0000000008,-0.0000000006,0.0000000024,No clear difference in this sample
+ETHUSDT,Random Forest,763,-0.0000000001,-0.0000000016,0.0000000014,No clear difference in this sample
+ETHUSDT,GARCH-DCC,763,0.0000000051,0.0000000010,0.0000000096,Higher squared returns than 1:1
+ETHUSDT,Static OLS,763,0.0000000187,0.0000000116,0.0000000262,Higher squared returns than 1:1
