@@ -51,11 +51,30 @@ Open the notebooks in Google Colab in order:
 
 Run Notebook 01 first. Keep the generated `crypto_hedging_data/` folder in the same Colab session before running Notebook 02.
 
+## Preliminary out-of-sample findings
+
+The currently reported run used 763 test observations for each asset. The 1:1 hedge was a very strong benchmark:
+
+| Asset | Strategy | Hedge effectiveness | Hedged volatility |
+|---|---|---:|---:|
+| BTC | 1:1 hedge | 0.999968 | 0.000135 |
+| BTC | Rolling OLS | 0.999968 | 0.000137 |
+| BTC | Random Forest | 0.999967 | 0.000138 |
+| BTC | GARCH-DCC | 0.999956 | 0.000159 |
+| BTC | Static OLS | 0.999950 | 0.000169 |
+| ETH | 1:1 hedge | 0.999977 | 0.000171 |
+| ETH | Random Forest | 0.999977 | 0.000171 |
+| ETH | Rolling OLS | 0.999977 | 0.000173 |
+| ETH | GARCH-DCC | 0.999973 | 0.000185 |
+| ETH | Static OLS | 0.999963 | 0.000219 |
+
+These are preliminary, frictionless results supplied from an executed notebook run. Spot and perpetual-futures returns were exceptionally highly correlated (approximately 0.99998), and all estimated dynamic hedge ratios were close to one. The simple 1:1 benchmark matched or marginally outperformed the model-based strategies on the reported volatility metric. Therefore, this run does **not** establish that ML or GARCH-DCC materially improves on a simple hedge. The robustness section must be rerun after the latest notebook update before stronger conclusions are drawn.
+
 ## Limitations
 
 This is a historical backtest, not an executable trading strategy. It excludes trading fees, bid-ask spreads, slippage, margin requirements, liquidation risk and (critically for perpetuals) funding payments. Daily bars do not model intraday hedge execution. The GARCH-DCC implementation is a two-stage estimate and should be subjected to convergence and parameter-sensitivity checks. Random Forest predicts a rolling statistical hedge target; it does not establish a causal or structural relationship.
 
-**No performance results are claimed until the notebooks have been executed and outputs inspected.** Do not interpret the methodology outline as empirical findings.
+Reported preliminary figures are explicitly labelled above and should not be treated as final until the new robustness outputs have been regenerated and reviewed.
 
 ## Reproducibility
 
