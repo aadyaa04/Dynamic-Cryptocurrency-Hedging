@@ -4,7 +4,7 @@ An empirical financial-econometrics and machine-learning study of dynamic hedgin
 
 ## Research question
 
-Do time-varying hedge ratios estimated with rolling OLS, a GARCH-DCC model, and Random Forest reduce the variance and tail risk of BTC and ETH spot exposure more effectively than a static OLS hedge?
+Do time-varying hedge ratios estimated with rolling OLS, a GARCH-DCC model, and Random Forest reduce the variance and tail risk of BTC and ETH spot exposure more effectively than a static OLS hedge and a simple 1:1 benchmark?
 
 ## Market data and sample
 
@@ -19,10 +19,11 @@ Notebook 01 downloads the four market series, aligns their dates, checks missing
 
 ## Methods
 
-1. **Static OLS:** hedge ratio estimated on the training sample.
-2. **Rolling OLS:** trailing 60-observation covariance/variance hedge ratio, lagged one day.
-3. **GARCH-DCC:** univariate GARCH(1,1) conditional volatilities combined with a DCC(1,1) conditional correlation process.
-4. **Random Forest:** predicts the trailing OLS hedge ratio from lagged returns, rolling volatility, covariance and correlation features.
+1. **1:1 benchmark:** one unit of futures exposure per unit of spot exposure.
+2. **Static OLS:** hedge ratio estimated on the training sample.
+3. **Rolling OLS:** trailing 60-observation covariance/variance hedge ratio, lagged one day.
+4. **GARCH-DCC:** univariate GARCH(1,1) conditional volatilities combined with a DCC(1,1) conditional correlation process.
+5. **Random Forest:** predicts the trailing OLS hedge ratio from lagged returns, rolling volatility, covariance and correlation features.
 
 For a long spot position, hedged return is defined as:
 
@@ -49,11 +50,11 @@ Open the notebooks in Google Colab in order:
 1. [01 — Data acquisition and EDA](https://colab.research.google.com/github/aadyaa04/Dynamic-Cryptocurrency-Hedging/blob/main/notebooks/01_data_acquisition_and_eda.ipynb)
 2. [02 — Dynamic hedge models and evaluation](https://colab.research.google.com/github/aadyaa04/Dynamic-Cryptocurrency-Hedging/blob/main/notebooks/02_dynamic_hedging_models.ipynb)
 
-Run Notebook 01 first. Keep the generated `crypto_hedging_data/` folder in the same Colab session before running Notebook 02.
+Run Notebook 01 first. If using separate Colab sessions, download the generated data ZIP from Notebook 01 and upload it in Notebook 02; the notebook supports the extracted CSVs in the Colab working directory.
 
-## Preliminary out-of-sample findings
+## Out-of-sample results
 
-The currently reported run used 763 test observations for each asset. The 1:1 hedge was a very strong benchmark:
+The reported run contains 763 test observations for each asset. The 1:1 hedge is a very strong benchmark:
 
 | Asset | Strategy | Hedge effectiveness | Hedged volatility |
 |---|---|---:|---:|
@@ -63,18 +64,32 @@ The currently reported run used 763 test observations for each asset. The 1:1 he
 | BTC | GARCH-DCC | 0.999956 | 0.000159 |
 | BTC | Static OLS | 0.999950 | 0.000169 |
 | ETH | 1:1 hedge | 0.999977 | 0.000171 |
-| ETH | Random Forest | 0.999977 | 0.000171 |
+| ETH | Random Forest | 0.999977 | 0.000170 |
 | ETH | Rolling OLS | 0.999977 | 0.000173 |
 | ETH | GARCH-DCC | 0.999973 | 0.000185 |
 | ETH | Static OLS | 0.999963 | 0.000219 |
 
-These are preliminary, frictionless results supplied from an executed notebook run. Spot and perpetual-futures returns were exceptionally highly correlated (approximately 0.99998), and all estimated dynamic hedge ratios were close to one. The simple 1:1 benchmark matched or marginally outperformed the model-based strategies on the reported volatility metric. Therefore, this run does **not** establish that ML or GARCH-DCC materially improves on a simple hedge. The robustness section must be rerun after the latest notebook update before stronger conclusions are drawn.
+### Robustness findings
+
+- **Subperiod analysis:** The three chronological test subperiods broadly preserve the full-sample pattern. The 1:1 hedge, Rolling OLS and Random Forest are close; Static OLS and GARCH-DCC generally show higher hedged volatility.
+- **Turnover-cost sensitivity:** Illustrative 1, 5 and 10 bps deductions reduce mean net returns as assumed costs rise. GARCH-DCC has the highest reported total hedge turnover among the model strategies (1.379 for BTC and 1.187 for ETH). This is a simplified turnover-based sensitivity, not a complete execution-cost simulation.
+- **Paired moving-block bootstrap:** Rolling OLS and Random Forest do not show a clear difference from the 1:1 benchmark in this sample. Static OLS and GARCH-DCC have positive squared-return differences with reported 95% bootstrap intervals above zero, indicating worse outcomes than 1:1 on this metric in this holdout.
+
+The results do **not** establish that ML or GARCH-DCC materially improves on a simple 1:1 hedge. ETH Random Forest has marginally lower full-sample hedged volatility than 1:1 (0.000170 versus 0.000171), but the difference is very small and the bootstrap comparison does not establish a clear improvement.
+
+Spot and perpetual-futures returns were exceptionally highly correlated (approximately 0.99998), and all estimated hedge ratios were close to one. The near-100% hedge effectiveness is therefore largely associated with the close co-movement of the two instruments; it should not be presented as evidence of extraordinary predictive power.
+
+## Outputs
+
+The `outputs/` directory contains the reported full-sample comparison, subperiod results, transaction-cost sensitivity and paired block-bootstrap comparison. See [outputs/README.md](outputs/README.md) for the file inventory.
 
 ## Limitations
 
-This is a historical backtest, not an executable trading strategy. It excludes trading fees, bid-ask spreads, slippage, margin requirements, liquidation risk and (critically for perpetuals) funding payments. Daily bars do not model intraday hedge execution. The GARCH-DCC implementation is a two-stage estimate and should be subjected to convergence and parameter-sensitivity checks. Random Forest predicts a rolling statistical hedge target; it does not establish a causal or structural relationship.
+This is a historical backtest, not an executable trading strategy. It excludes actual trading fees, bid-ask spreads, slippage, margin requirements, liquidation risk and (critically for perpetuals) funding payments. The turnover-cost exercise is illustrative and does not model actual order execution, market impact or spot-side costs. Daily bars do not model intraday hedge execution.
 
-Reported preliminary figures are explicitly labelled above and should not be treated as final until the new robustness outputs have been regenerated and reviewed.
+The GARCH-DCC implementation is a two-stage estimate and should be subjected to convergence, initialization and parameter-sensitivity checks before being treated as a fully validated implementation. Random Forest predicts a rolling statistical hedge target; it does not establish a causal or structural relationship. Bootstrap results are conditional on this holdout and chosen block-bootstrap design; they do not prove generalisable superiority.
+
+**Interpretation caution:** near-perfect hedge effectiveness in this dataset should not be interpreted as net perpetual-futures profitability. Funding payments are not included.
 
 ## Reproducibility
 
