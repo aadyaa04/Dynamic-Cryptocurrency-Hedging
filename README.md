@@ -54,7 +54,7 @@ Run Notebook 01 first. If using separate Colab sessions, download the generated 
 
 ## Out-of-sample results
 
-> **Reproducibility note:** The DCC likelihood timing in Notebook 02 has since been corrected so each observation is scored using the prior conditional correlation state before that observation updates the recursion. The committed numerical CSVs below are from the earlier executed version. Rerun Notebook 02 Sections 1–7 and replace the output CSVs before treating the DCC or robustness numbers as results from the corrected implementation. The BTC/ETH cumulative hedged-return charts are now saved by the notebook to `crypto_hedging_outputs/figures/` when rerun.
+> **Reproducibility note:** Notebook 02 was rerun after correcting DCC likelihood timing: each observation is scored using the prior conditional-correlation state before updating the recursion. The main comparison, hedge-ratio, robustness CSVs and both cumulative hedged-return charts have been refreshed from that run and committed under `outputs/`. The reported test sample contains 763 observations per asset.
 
 The reported run contains 763 test observations for each asset. The 1:1 hedge is a very strong benchmark:
 
@@ -83,7 +83,7 @@ Spot and perpetual-futures returns were exceptionally highly correlated (approxi
 
 ## Outputs
 
-The `outputs/` directory contains the reported full-sample comparison, subperiod results, transaction-cost sensitivity and paired block-bootstrap comparison. See [outputs/README.md](outputs/README.md) for the file inventory.
+The `outputs/` directory contains the reported full-sample comparison, subperiod results, transaction-cost sensitivity, paired block-bootstrap comparison, hedge-ratio series and cumulative hedged-return figures. See [outputs/README.md](outputs/README.md) for the file inventory. Figures: [BTC cumulative hedged returns](outputs/figures/BTCUSDT_cumulative_hedged_returns.png) · [ETH cumulative hedged returns](outputs/figures/ETHUSDT_cumulative_hedged_returns.png).
 
 ## Limitations
 
